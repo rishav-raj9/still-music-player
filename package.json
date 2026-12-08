@@ -1,5 +1,5 @@
 {
-  "name": "still-music-player",
+  "name": "instagram-style-social-app",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -8,10 +8,7 @@
     "build": "vite build",
     "preview": "vite preview"
   },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.120.0",
-    "music-metadata": "^13.1.0"
-  },
+  "dependencies": {},
   "devDependencies": {
     "vite": "^8.4.1"
   }

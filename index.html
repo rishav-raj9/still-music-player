@@ -3,222 +3,234 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11130f">
-  <title>Still — music for your own space</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>Instagram</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app">
-    <div class="shell">
-      <aside class="sidebar" aria-label="Library navigation">
-        <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7L8 5Z" fill="currentColor"/></svg></span> STILL</div>
-        <div class="nav-label">Your space</div>
-        <nav class="nav">
-          <button class="nav-button active" data-filter="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5h16v13H4zM8 9h8M8 12.5h5"/></svg>My library</button>
-          <button class="nav-button" data-filter="favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 20-1.4-1.27C5.6 14.2 2.5 11.39 2.5 7.94a5.02 5.02 0 0 1 5.08-5.06A5.55 5.55 0 0 1 12 5.02a5.55 5.55 0 0 1 4.42-2.14 5.02 5.02 0 0 1 5.08 5.06c0 3.45-3.1 6.26-8.1 10.8L12 20Z"/></svg>Favorites</button>
-          <button class="nav-button" data-filter="recent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>Recently added</button>
-        </nav>
-        <div class="playlist-heading"><span class="nav-label">Your playlists</span><button class="create-playlist" id="create-playlist" type="button" aria-label="Create playlist" title="Create playlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
-        <nav class="nav playlist-list" id="playlist-list" aria-label="Your playlists"></nav>
-        <div class="side-spacer"></div>
-        <div class="local-card"><span class="dot"></span><strong id="storage-label">Private library</strong><p id="storage-description">Your music stays on this device. Account details are kept separate from your library.</p></div>
-        <div class="privacy">A quiet place for the music you already love.</div>
-      </aside>
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="instagram-wordmark" href="#" aria-label="Instagram">Instagram</a>
+    <nav class="side-nav">
+      <button class="nav-item active" type="button" data-view="home" aria-label="Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.4 12 2l9.5 7.4v10.1a2 2 0 0 1-2 2h-5v-7h-5v7h-5a2 2 0 0 1-2-2Z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" type="button" id="search-nav" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/></svg>
+        <span>Search</span>
+      </button>
+      <button class="nav-item" type="button" data-view="explore" aria-label="Explore">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.1 5.5-5.5 2.1 2.1-5.5Z"/></svg>
+        <span>Explore</span>
+      </button>
+      <button class="nav-item" type="button" data-view="reels" aria-label="Reels">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m3 9 18 0M8 3l3 6m2-6 3 6m-4 3.5 5 3-5 3Z"/></svg>
+        <span>Reels</span>
+      </button>
+      <button class="nav-item" type="button" id="messages-nav" aria-label="Messages">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7.2 20-4.3-8.5L2 9.2Z"/><path d="m10.5 13.5 4-4"/></svg>
+        <span>Messages</span>
+        <span class="nav-badge">3</span>
+      </button>
+      <button class="nav-item" type="button" id="notifications-nav" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+        <span>Notifications</span>
+      </button>
+      <button class="nav-item" type="button" id="create-nav" aria-label="Create">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+        <span>Create</span>
+      </button>
+      <button class="nav-item" type="button" data-view="profile" aria-label="Profile">
+        <img class="nav-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt="">
+        <span>Profile</span>
+      </button>
+    </nav>
+    <button class="nav-item more-nav" type="button" aria-label="More">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+      <span>More</span>
+    </button>
+  </aside>
 
-      <main class="main">
-        <header class="topbar">
-          <div class="crumb">Your space <span>/</span> <b id="crumb-label" style="color:#e2e1d6;font-weight:550">Library</b></div>
-          <div class="top-actions">
-            <label class="search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
-              <span class="visually-hidden">Search your library</span>
-              <input id="search" type="search" placeholder="Find a track..." autocomplete="off">
-            </label>
-            <button class="import-button" id="import-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5h14v-5"/></svg><span class="import-label">Add music</span></button>
-            <input id="file-input" class="visually-hidden" type="file" aria-label="Choose audio files to add to your library" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus,.aiff,.wma" multiple>
-            <div class="account-wrap">
-              <button class="account-trigger" id="account-trigger" type="button" aria-label="Open account menu" aria-haspopup="menu" aria-expanded="false">
-                <span class="account-avatar" id="account-avatar" aria-hidden="true">G</span>
-                <svg class="account-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
-              </button>
-              <div class="account-menu" id="account-menu" role="menu" aria-label="Account menu" hidden>
-                <div class="account-menu-heading">
-                  <span class="account-avatar account-avatar-small" id="account-menu-avatar" aria-hidden="true">G</span>
-                  <span><strong id="account-menu-name">Guest</strong><small id="account-menu-email">Local listening</small></span>
-                </div>
-                <button type="button" role="menuitem" data-account-view="profile">Profile</button>
-                <button type="button" role="menuitem" data-account-view="subscription">Subscription</button>
-                <button type="button" role="menuitem" id="account-menu-auth">Sign in</button>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <section class="hero">
-          <div>
-            <div class="eyebrow">Listen, your way</div>
-            <h1 id="page-title">Your library.</h1>
-            <p class="subtitle" id="page-subtitle">A little more you. A little less noise.</p>
-          </div>
-          <div class="hero-note">No algorithm. <b>Just the music you choose.</b></div>
-        </section>
-
-        <section class="recent-section" id="recent-section" aria-labelledby="recent-heading" hidden>
-          <div class="recent-heading">
-            <div>
-              <div class="recent-kicker">Close at hand</div>
-              <h2 id="recent-heading">In your rotation</h2>
-            </div>
-            <button class="text-button" id="recent-see-all" type="button">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-          </div>
-          <div class="quick-grid" id="quick-grid"></div>
-        </section>
-
-        <section class="library-panel" aria-label="Music library">
-          <div class="section-heading">
-            <h2 id="list-title">All tracks</h2>
-            <span class="track-count" id="track-count">0 tracks</span>
-          </div>
-          <div class="track-header" id="track-header" hidden>
-            <span>#</span><span>Track</span><span>Collection</span><span>Time</span><span class="visually-hidden">Favorite</span><span class="visually-hidden">Track options</span>
-          </div>
-          <div id="track-list"></div>
-        </section>
-      </main>
-    </div>
-  </div>
-
-  <div class="drop-overlay" id="drop-overlay">Drop your music here</div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <dialog class="playlist-dialog" id="playlist-dialog" aria-labelledby="playlist-dialog-title">
-    <form id="playlist-form">
-      <div class="dialog-heading">
-        <div><div class="recent-kicker">Make it yours</div><h2 id="playlist-dialog-title">Create a playlist</h2></div>
-        <button class="dialog-close" id="close-playlist-dialog" type="button" aria-label="Close dialog">×</button>
+  <main class="main-feed">
+    <div class="mobile-header">
+      <a class="instagram-wordmark" href="#">Instagram</a>
+      <div>
+        <button class="icon-button" id="mobile-notifications" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+        </button>
+        <button class="icon-button" id="mobile-messages" type="button" aria-label="Messages">
+          <svg viewBox="0 0 24 24"><path d="m22 2-7.2 20-4.3-8.5L2 9.2Z"/><path d="m10.5 13.5 4-4"/></svg>
+        </button>
       </div>
-      <label class="playlist-input-label" for="playlist-name">Playlist name</label>
-      <input id="playlist-name" name="name" type="text" maxlength="50" placeholder="e.g. Evening wind-down" required>
-      <p class="dialog-hint">You can add tracks from your library anytime.</p>
-      <div class="dialog-actions">
-        <button class="dialog-cancel" id="cancel-playlist" type="button">Cancel</button>
-        <button class="import-button" type="submit">Create playlist</button>
+    </div>
+
+    <section class="stories" aria-label="Stories">
+      <button class="story" type="button" data-story="Your story">
+        <span class="story-ring own"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=85" alt=""><b>+</b></span>
+        <span>Your story</span>
+      </button>
+      <button class="story" type="button" data-story="mika.chen"><span class="story-ring"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=85" alt=""></span><span>mika.chen</span></button>
+      <button class="story" type="button" data-story="noahfilms"><span class="story-ring"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=85" alt=""></span><span>noahfilms</span></button>
+      <button class="story" type="button" data-story="sophiab"><span class="story-ring"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=160&q=85" alt=""></span><span>sophiab</span></button>
+      <button class="story" type="button" data-story="ontheroad"><span class="story-ring"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&q=85" alt=""></span><span>ontheroad</span></button>
+      <button class="story" type="button" data-story="studio.moon"><span class="story-ring"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=160&q=85" alt=""></span><span>studio.moon</span></button>
+    </section>
+
+    <div class="feed-tabs" role="tablist" aria-label="Feed">
+      <button class="feed-tab active" type="button" role="tab" aria-selected="true" data-feed="for-you">For you</button>
+      <button class="feed-tab" type="button" role="tab" aria-selected="false" data-feed="following">Following</button>
+    </div>
+    <section class="feed" id="feed" aria-label="Posts"></section>
+    <section class="secondary-view" id="explore-view" aria-label="Explore" hidden>
+      <div class="view-heading"><h1>Explore</h1><p>Discover something new.</p></div>
+      <div class="explore-grid" id="explore-grid"></div>
+    </section>
+    <section class="secondary-view" id="reels-view" aria-label="Reels" hidden></section>
+    <section class="secondary-view profile-view" id="profile-view" aria-label="Your profile" hidden>
+      <div class="profile-heading">
+        <img id="profile-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=85" alt="">
+        <div><h1 id="profile-username">emily.carter</h1><p><span><strong id="profile-post-count">0</strong> posts</span><span><strong id="profile-follower-count">284</strong> followers</span><span><strong id="profile-following-count">316</strong> following</span></p><b id="profile-display-name">Emily Carter</b><span id="profile-bio">Collecting little moments ✨</span><a id="profile-website" class="profile-website" target="_blank" rel="noopener noreferrer" hidden></a><div class="profile-actions" id="profile-actions"></div></div>
+      </div>
+      <div class="profile-tabs" role="tablist" aria-label="Profile posts">
+        <button class="active" type="button" role="tab" aria-selected="true" data-profile-tab="posts">▦　 POSTS</button>
+        <button type="button" role="tab" aria-selected="false" data-profile-tab="saved">▣　 SAVED</button>
+      </div>
+      <div class="explore-grid" id="profile-grid"></div>
+    </section>
+  </main>
+
+  <aside class="suggestions" aria-label="Account suggestions">
+    <div class="account-row">
+      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=85" alt="Emily Carter">
+      <button class="account-profile" type="button" data-profile="emily.carter"><strong>emily.carter</strong><span>Emily Carter</span></button>
+      <button class="text-action" id="switch-account" type="button">Switch</button>
+    </div>
+    <div class="suggestion-heading"><strong>Suggested for you</strong><button type="button">See All</button></div>
+    <div id="suggestion-list">
+      <div class="account-row"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=160&q=85" alt=""><button class="account-profile" type="button" data-profile="luna.design"><strong>luna.design</strong><span>Followed by mika.chen</span></button><button class="text-action follow" type="button">Follow</button></div>
+      <div class="account-row"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=85" alt=""><button class="account-profile" type="button" data-profile="alex.travel"><strong>alex.travel</strong><span>New to Instagram</span></button><button class="text-action follow" type="button">Follow</button></div>
+      <div class="account-row"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=160&q=85" alt=""><button class="account-profile" type="button" data-profile="daniel.k"><strong>daniel.k</strong><span>Followed by sophiab</span></button><button class="text-action follow" type="button">Follow</button></div>
+      <div class="account-row"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=85" alt=""><button class="account-profile" type="button" data-profile="maya.arts"><strong>maya.arts</strong><span>Popular</span></button><button class="text-action follow" type="button">Follow</button></div>
+      <div class="account-row extra-suggestion"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&q=85" alt=""><button class="account-profile" type="button" data-profile="framebyframe"><strong>framebyframe</strong><span>Suggested for you</span></button><button class="text-action follow" type="button">Follow</button></div>
+      <div class="account-row extra-suggestion"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=160&q=85" alt=""><button class="account-profile" type="button" data-profile="madebyhana"><strong>madebyhana</strong><span>New to Instagram</span></button><button class="text-action follow" type="button">Follow</button></div>
+      <div class="account-row extra-suggestion"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=85" alt=""><button class="account-profile" type="button" data-profile="sam.cooks"><strong>sam.cooks</strong><span>Followed by alex.travel</span></button><button class="text-action follow" type="button">Follow</button></div>
+    </div>
+    <footer class="site-footer">
+      <a href="https://about.instagram.com/" target="_blank" rel="noopener">About</a> · <a href="https://help.instagram.com/" target="_blank" rel="noopener">Help</a> · <a href="https://about.instagram.com/blog/" target="_blank" rel="noopener">Press</a> · <a href="https://developers.facebook.com/docs/instagram-api/" target="_blank" rel="noopener">API</a> · <a href="https://about.instagram.com/about-us/careers" target="_blank" rel="noopener">Jobs</a> · <a href="https://privacycenter.instagram.com/" target="_blank" rel="noopener">Privacy</a> · <a href="https://help.instagram.com/581066165581870" target="_blank" rel="noopener">Terms</a> · <a href="https://www.instagram.com/explore/locations/" target="_blank" rel="noopener">Locations</a><br>
+      <span>© 2026 INSTAGRAM FROM META</span>
+    </footer>
+  </aside>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-item active" type="button" data-view="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M2.5 9.4 12 2l9.5 7.4v10.1a2 2 0 0 1-2 2h-5v-7h-5v7h-5a2 2 0 0 1-2-2Z"/></svg></button>
+    <button class="mobile-nav-item" type="button" id="mobile-search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/></svg></button>
+    <button class="mobile-nav-item" type="button" id="mobile-create" aria-label="Create"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></button>
+    <button class="mobile-nav-item" type="button" data-view="reels" aria-label="Reels"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m3 9 18 0M8 3l3 6m2-6 3 6m-4 3.5 5 3-5 3Z"/></svg></button>
+    <button class="mobile-nav-item" type="button" data-view="profile" aria-label="Profile"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt=""></button>
+  </nav>
+
+  <aside class="search-panel" id="search-panel" aria-label="Search">
+    <h2>Search</h2>
+    <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/></svg><input id="search-input" type="search" placeholder="Search" autocomplete="off"></label>
+    <div class="search-results" id="search-results">
+      <strong>Recent</strong>
+      <button type="button"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt=""><span><b>mika.chen</b><small>Mika Chen · Following</small></span><i>×</i></button>
+    </div>
+  </aside>
+
+  <dialog class="more-dialog" id="more-dialog">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <h2>More</h2>
+    <button type="button" data-more-action="saved">Saved</button>
+    <button type="button" data-more-action="notifications">Notifications</button>
+    <button type="button" data-more-action="settings">Settings</button>
+    <button type="button" data-more-action="switch">Switch accounts</button>
+  </dialog>
+
+  <dialog class="post-options-dialog" id="post-options-dialog">
+    <button type="button" data-post-option="follow">Follow account</button>
+    <button type="button" data-post-option="copy">Copy link</button>
+    <button type="button" data-post-option="report">Report</button>
+    <button type="button" data-post-option="cancel">Cancel</button>
+  </dialog>
+
+  <dialog class="create-dialog" id="create-dialog">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <h2 id="create-title">Create new post</h2>
+    <div class="create-preview" id="create-preview">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+      <p>Drag photos and videos here</p>
+      <button type="button" id="choose-file">Select from computer</button>
+      <input id="file-input" type="file" accept="image/*" hidden>
+    </div>
+    <form class="create-details" id="create-form" hidden>
+      <label for="post-caption">Write a caption…</label>
+      <textarea id="post-caption" maxlength="2200" placeholder="Write a caption…"></textarea>
+      <div><span id="caption-count">0/2,200</span><button type="submit" id="share-post" disabled>Share</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="edit-profile-dialog" id="edit-profile-dialog">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <h2>Edit profile</h2>
+    <form id="edit-profile-form">
+      <div class="profile-photo-editor">
+        <img id="edit-profile-avatar" src="" alt="">
+        <div><strong>Profile photo</strong><span>Update your picture</span></div>
+        <button id="change-profile-photo" type="button">Change photo</button>
+        <input id="profile-photo-input" type="file" accept="image/*" hidden>
+      </div>
+      <label for="profile-display-name-input">Name</label>
+      <input id="profile-display-name-input" type="text" maxlength="40" required>
+      <label for="profile-bio-input">Bio</label>
+      <textarea id="profile-bio-input" maxlength="150" rows="4" aria-describedby="profile-bio-count"></textarea>
+      <span class="profile-bio-count" id="profile-bio-count">0/150</span>
+      <label for="profile-website-input">Website</label>
+      <input id="profile-website-input" type="url" maxlength="200" placeholder="https://example.com">
+      <div class="edit-profile-actions">
+        <button type="button" data-close-profile>Cancel</button>
+        <button type="submit">Save changes</button>
       </div>
     </form>
   </dialog>
-  <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-dialog-title">
-    <button class="dialog-close account-close" id="close-account-dialog" type="button" aria-label="Close account">×</button>
-    <div class="account-dialog-heading">
-      <div class="recent-kicker">Your Still account</div>
-      <h2 id="account-dialog-title">Profile & plan</h2>
-      <p>Account details and billing are separate from your local music library.</p>
-    </div>
-    <div class="account-tabs" role="tablist" aria-label="Account sections">
-      <button class="account-tab active" type="button" role="tab" aria-selected="true" data-account-view="profile">Profile</button>
-      <button class="account-tab" type="button" role="tab" aria-selected="false" data-account-view="subscription">Subscription</button>
-    </div>
-    <p class="account-message" id="account-message" role="status" aria-live="polite" hidden></p>
-    <section class="account-view" id="profile-view" aria-labelledby="account-dialog-title">
-      <div class="account-setup-note" id="account-setup-note" hidden>
-        <strong>Online accounts aren't connected yet.</strong>
-        <p>Copy <code>.env.example</code> to <code>.env.local</code>, add your Supabase project URL and public anon key, then restart Still.</p>
-      </div>
-      <div class="account-auth-card" id="account-auth-card">
-        <div class="account-view-heading">
-          <div><h3 id="auth-heading">Welcome back</h3><p id="auth-description">Sign in to manage your profile and plan.</p></div>
-        </div>
-        <form id="account-auth-form">
-          <label class="account-field" for="account-email">Email address<input id="account-email" name="email" type="email" autocomplete="email" required></label>
-          <label class="account-field" for="account-password">Password<input id="account-password" name="password" type="password" autocomplete="current-password" minlength="8" required></label>
-          <button class="account-primary-button" id="account-auth-submit" type="submit">Sign in</button>
-        </form>
-        <div class="account-auth-links">
-          <button class="account-text-button" id="account-auth-toggle" type="button">Create an account</button>
-          <button class="account-text-button" id="account-reset-password" type="button">Forgot password?</button>
-        </div>
-      </div>
-      <form class="account-profile-card" id="account-profile-form" hidden>
-        <div class="account-view-heading">
-          <div><h3>Your profile</h3><p>Your sign-in details are managed securely by Supabase.</p></div>
-        </div>
-        <label class="account-field" for="profile-display-name">Display name<input id="profile-display-name" name="displayName" type="text" maxlength="60" autocomplete="name"></label>
-        <label class="account-field" for="profile-email">Email address<input id="profile-email" name="email" type="email" readonly></label>
-        <div class="account-profile-actions">
-          <button class="account-primary-button" type="submit">Save profile</button>
-          <button class="account-secondary-button" id="account-sign-out" type="button">Sign out</button>
-        </div>
-      </form>
-    </section>
-    <section class="account-view" id="subscription-view" aria-labelledby="subscription-heading" hidden>
-      <div class="subscription-card">
-        <div class="subscription-card-top"><span class="subscription-kicker">PROPOSED PLAN</span><span class="subscription-badge">Not live yet</span></div>
-        <h3 id="subscription-heading">Still Plus</h3>
-        <p class="subscription-price" id="subscription-price">Price to be configured</p>
-        <p class="subscription-copy">A future upgrade for listeners who want more ways to make Still their own.</p>
-        <ul class="subscription-benefits">
-          <li>More player themes and personalization</li>
-          <li>Sync playlists and preferences across devices</li>
-          <li>Expanded listening insights</li>
-        </ul>
-        <p class="subscription-privacy">Your audio files and embedded artwork stay on your device. Sync would cover playlists and settings only.</p>
-      </div>
-      <div class="subscription-status" id="subscription-status">Live billing is not configured. No payment will be taken.</div>
-      <div class="subscription-actions">
-        <button class="account-primary-button" id="subscribe-button" type="button" disabled>Subscriptions coming soon</button>
-        <button class="account-secondary-button" id="billing-portal-button" type="button" hidden>Manage billing</button>
+
+  <dialog class="activity-dialog" id="activity-dialog">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <h2>Notifications</h2>
+    <p class="activity-date">TODAY</p>
+    <div class="activity-row"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt=""><p><strong>mika.chen</strong> liked your photo. <span>2h</span></p><img class="activity-thumb" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=100&q=80" alt=""></div>
+    <div class="activity-row"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt=""><p><strong>noahfilms</strong> started following you. <span>5h</span></p><button class="follow" data-follow="noahfilms" type="button">Follow</button></div>
+    <div class="activity-row"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=100&q=80" alt=""><p><strong>sophiab</strong> mentioned you in a comment. <span>1d</span></p><img class="activity-thumb" src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=100&q=80" alt=""></div>
+  </dialog>
+
+  <dialog class="messages-dialog" id="messages-dialog">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <section class="inbox-sidebar">
+      <div class="inbox-heading"><strong>emily.carter</strong><span>Messages</span><button type="button" aria-label="New message">✎</button></div>
+      <label class="inbox-search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 5 5"/></svg><input id="inbox-filter" type="search" placeholder="Search"></label>
+      <div class="inbox-contacts">
+        <button class="inbox-contact active" type="button" data-contact="mika.chen"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt=""><span><b>mika.chen</b><small>That view was so good ✨ · 2m</small></span><i></i></button>
+        <button class="inbox-contact" type="button" data-contact="noahfilms"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt=""><span><b>noahfilms</b><small>Sent a post · 1h</small></span><i></i></button>
+        <button class="inbox-contact" type="button" data-contact="sophiab"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=100&q=80" alt=""><span><b>sophiab</b><small>See you there! · 3h</small></span><i></i></button>
       </div>
     </section>
+    <section class="message-thread">
+      <header class="thread-heading"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt=""><strong id="thread-name">mika.chen</strong><span>Active now</span></header>
+      <div class="thread-messages" id="thread-messages"><p class="message-time">TODAY 9:42 AM</p><p class="bubble incoming">You have to come back here with me next summer!</p><p class="bubble outgoing">Already looking at flights ✨</p><p class="bubble incoming">That view was so good ✨</p></div>
+      <form class="message-composer" id="message-form"><button type="button" aria-label="Add attachment">＋</button><input id="message-input" type="text" placeholder="Message…" autocomplete="off"><button type="submit">Send</button></form>
+    </section>
   </dialog>
-  <dialog class="now-playing-dialog" id="now-playing-dialog" aria-labelledby="expanded-title">
-    <button class="dialog-close now-playing-close" id="close-now-playing" type="button" aria-label="Close now playing">×</button>
-    <div class="now-playing-dialog-content">
-      <div class="expanded-art-wrap">
-        <div class="expanded-art" id="expanded-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-      </div>
-      <section class="expanded-info" aria-label="Now playing details">
-        <div class="eyebrow">Now in your space</div>
-        <h2 id="expanded-title">Nothing playing yet</h2>
-        <p id="expanded-artist">Choose a track from your library to begin.</p>
-        <div class="expanded-timeline">
-          <input id="expanded-seek" aria-label="Seek in track" type="range" min="0" max="1000" value="0">
-          <div class="expanded-time"><span id="expanded-current-time">0:00</span><span id="expanded-duration">0:00</span></div>
-        </div>
-        <div class="expanded-controls">
-          <button class="control-button" id="expanded-previous" type="button" aria-label="Previous track" title="Previous track"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zm13.5.8v12.4L9 12z"/></svg></button>
-          <button class="control-button primary" id="expanded-play" type="button" aria-label="Play" title="Play"><svg id="expanded-play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-          <button class="control-button" id="expanded-next" type="button" aria-label="Next track" title="Next track"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4.5 5.8v12.4L19 12z"/></svg></button>
-          <button class="like-button expanded-like" id="expanded-like" type="button" aria-label="Add to favorites" title="Add to favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 20-1.4-1.27C5.6 14.2 2.5 11.39 2.5 7.94a5.02 5.02 0 0 1 5.08-5.06A5.55 5.55 0 0 1 12 5.02a5.55 5.55 0 0 1 4.42-2.14 5.02 5.02 0 0 1 5.08 5.06c0 3.45-3.1 6.26-8.1 10.8L12 20Z"/></svg></button>
-        </div>
-        <div class="expanded-note"><span class="dot"></span> Playing from your private library</div>
-      </section>
+
+  <dialog class="story-dialog" id="story-dialog">
+    <button class="story-close" type="button" aria-label="Close">×</button>
+    <div class="story-view">
+      <div class="story-progress"><span></span></div>
+      <div class="story-header"><img id="story-avatar" src="" alt=""><strong id="story-name"></strong><small>12m</small></div>
+      <img id="story-image" src="" alt="">
     </div>
   </dialog>
-  <audio id="audio" preload="metadata"></audio>
 
-  <footer class="player" aria-label="Audio player">
-    <div class="now-playing">
-      <button class="cover cover-button" id="open-now-playing" type="button" aria-label="Open now playing view" style="background:linear-gradient(145deg,#282b22,#191a16)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
-      <button class="now-copy now-expand-button" id="open-now-playing-details" type="button" aria-label="Open now playing view">
-        <span class="now-title" id="now-title">Nothing playing yet</span><span class="now-artist" id="now-artist">Choose a track to begin</span>
-      </button>
-      <button class="like-button now-like" id="now-like" aria-label="Add to favorites" title="Add to favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 20-1.4-1.27C5.6 14.2 2.5 11.39 2.5 7.94a5.02 5.02 0 0 1 5.08-5.06A5.55 5.55 0 0 1 12 5.02a5.55 5.55 0 0 1 4.42-2.14 5.02 5.02 0 0 1 5.08 5.06c0 3.45-3.1 6.26-8.1 10.8L12 20Z"/></svg></button>
-    </div>
-    <div class="playback">
-      <div class="controls">
-        <button class="control-button" id="shuffle-button" aria-label="Shuffle" title="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4M4 17l4-4c2.4-2.4 4.7-2.4 7 0l5 5M16 17l4 4-4 4M4 7l1.5 1.5"/></svg></button>
-        <button class="control-button" id="previous-button" aria-label="Previous track" title="Previous track"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zm13.5.8v12.4L9 12z"/></svg></button>
-        <button class="control-button primary" id="play-button" aria-label="Play" title="Play"><svg id="play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-        <button class="control-button" id="next-button" aria-label="Next track" title="Next track"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4.5 5.8v12.4L19 12z"/></svg></button>
-        <button class="control-button" id="repeat-button" aria-label="Repeat off" title="Repeat off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg></button>
-      </div>
-      <div class="timeline"><span id="current-time">0:00</span><input id="seek" aria-label="Seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
-    </div>
-    <div class="volume">
-      <button class="control-button" id="mute-button" aria-label="Mute" title="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></svg></button>
-      <input id="volume" aria-label="Volume" type="range" min="0" max="100" value="80">
-      <span class="volume-label">Volume</span>
-    </div>
-  </footer>
-
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="/app.js"></script>
 </body>
 </html>
